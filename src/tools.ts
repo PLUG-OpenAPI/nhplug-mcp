@@ -2,7 +2,14 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { Config } from "./config.js";
 import { callRest } from "./client.js";
-import { loadOperations, findOperation, listDomains } from "./spec.js";
+import { loadOperations, findOperation, findExcluded, listDomains } from "./spec.js";
+
+/** 없는 operationId — 일부러 뺀 API(종료 예정 등)면 대체 API 를 알려준다. */
+function notFound(operationId: string) {
+  const ex = findExcluded(operationId);
+  if (ex) return errorResult(`'${operationId}'(${ex.path}) 는 이 MCP 에서 제공하지 않습니다 — ${ex.reason}. list_apis 로 확인하세요.`);
+  return errorResult(`operationId '${operationId}' 를 찾을 수 없습니다. list_apis 로 확인하세요.`);
+}
 
 /** 🔴 이 MCP 는 조회 전용이다 — 주문(매수·매도·정정·취소)은 어떤 설정으로도 실행하지 않는다. */
 const ORDER_NOTE =
@@ -111,7 +118,7 @@ export function registerTools(server: McpServer, config: Config): void {
     },
     async ({ operationId }) => {
       const op = findOperation(operationId);
-      if (!op) return errorResult(`operationId '${operationId}' 를 찾을 수 없습니다. list_apis 로 확인하세요.`);
+      if (!op) return notFound(operationId);
       return textResult({
         operationId: op.operationId,
         summary: op.summary,
@@ -140,7 +147,7 @@ export function registerTools(server: McpServer, config: Config): void {
     },
     async ({ operationId, input, cts }) => {
       const op = findOperation(operationId);
-      if (!op) return errorResult(`operationId '${operationId}' 를 찾을 수 없습니다. list_apis 로 확인하세요.`);
+      if (!op) return notFound(operationId);
       // 🔴 주문은 어떤 설정으로도 실행하지 않는다(조회 전용 MCP). 우회 스위치를 두지 말 것.
       if (op.isTrading) {
         return errorResult(`'${operationId}' 는 주문 API 입니다. ${ORDER_NOTE}`);

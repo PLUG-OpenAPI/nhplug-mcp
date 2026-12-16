@@ -17,10 +17,14 @@
 NH투자증권 Open API 를 **Claude Desktop · ChatGPT 데스크톱** 등 MCP 클라이언트에서 바로 사용할 수 있게 해주는 로컬 MCP 서버입니다. 국내주식(krstock)·해외주식(gbstock) 자산군의 시세·조회 API 를 AI 가 도구로 호출합니다.
 
 - 인증 · 토큰 발급 · 헤더 · `Input_0` 봉투 처리를 서버가 자동으로 대신합니다.
-- **REST 53개 + 실시간 27채널**(국내주식 34·21 / 해외주식 19·6)을 몇 개의 **메타 도구**로 노출해, 도구가 많아 성능이 떨어지는 문제를 피합니다.
+- **REST 55개 + 실시간 27채널**(공통 7·0 / 국내주식 31·21 / 해외주식 17·6)을 몇 개의 **메타 도구**로 노출해, 도구가 많아 성능이 떨어지는 문제를 피합니다.
 - 🔒 **조회 전용입니다 — 주문(매수·매도·정정·취소)은 실행하지 않습니다.** 주문은 [nhplug-sdk](https://github.com/PLUG-OpenAPI/nhplug-sdk) 코드로 합니다(6번).
 
-> 현재 버전은 **국내주식(krstock)·해외주식(gbstock)** 자산군을 포함합니다. 다른 자산군은 `specs/` 폴더에 openapi.json 을 추가하면 확장됩니다(맨 아래 참고).
+> 현재 버전은 **공통(common)·국내주식(krstock)·해외주식(gbstock)** 자산군을 포함합니다. 다른 자산군은 `sync:specs` 로 추가하면 확장됩니다(맨 아래 참고).
+>
+> 📢 **손익 조회 API 변경 (2026-11-19)** — 국내·해외주식 손익은 **통합 손익 API**(`commonInquiryTradingPnl`·`commonInquiryDailyTradingPnl`·`commonInquiryPeriodPnl`·`commonInquiryPeriodPnlDetail`)로 조회하세요.
+> 종료 예정인 기존 손익 API 5종(국내 `dailyPnl`·`tradingPnl`·`dailyTradingPnl` / 해외 `periodPnl`·`periodPnlDetail`)은 이 MCP 에서 **뺐습니다** — 부르면 대체 API 를 알려줍니다.
+> ⚠️ 통합 API 는 응답 블록 순서가 기존과 **반대**입니다(`Output_0`=목록 · `Output_1`=합계).
 
 ### AI·에이전트로 개발한다면
 
@@ -228,6 +232,7 @@ API·필드는 동일하고 **접속 도메인만 다릅니다.** 위 예시는 
 - "국내주식 시세 관련 API 목록 보여줘" → `list_apis`
 - "krstockQuoteCurrentDaily 는 어떤 입력이 필요해?" → `describe_api`
 - "내 계좌 목록 보여줘" → `list_accounts`
+- "이번 달 국내·해외주식 실현손익 알려줘" → `call_api`(`commonInquiryPeriodPnl` — 통합 손익)
 - "내 계좌 20101234567 잔고 조회해줘" → `get_stock_balance`  *(계좌번호는 예시)*
 
 ---
@@ -278,24 +283,33 @@ node scripts/selftest.mjs
 
 ---
 
-## 9. 자산군 확장
+## 9. 자산군 확장 · 명세 갱신
 
-스펙 정본은 **도메인**(`https://www.nhplug.com/openapi-docs/<자산>/openapi.json`)입니다. 번들(`specs/`)은 `sync:specs` 로 도메인에서 당겨 최신화합니다:
+명세 정본은 **도메인의 자산군 `llms-full.txt`** 입니다(`https://www.nhplug.com/openapi-docs/<자산>/llms-full.txt`).
+`sync:specs` 가 이 파일을 받아 서버가 읽는 형식으로 **변환**해 `specs/<자산>.openapi.json` 에 저장합니다.
+
+> 2026-12 도메인 개정으로 자산군 `openapi.json` 이 없어지고 `llms-full.txt` 가 정본이 됐습니다.
+> 파일 이름(`*.openapi.json`)은 서버 호환을 위해 그대로 두었지만, 내용은 `llms-full.txt` 를 변환한 것입니다.
 
 ```bash
-npm run sync:specs                    # specs/ 에 이미 있는 자산 최신화
-npm run sync:specs krstock gbstock    # 지정 자산 받기(신규 추가)
+npm run sync:specs                            # specs/ 에 이미 있는 자산 최신화
+npm run sync:specs common krstock gbstock     # 지정 자산 받기(신규 추가)
+node scripts/sync_specs.mjs --out <폴더> ...   # 다른 폴더에 받아 지금 번들과 비교할 때
 ```
 
-> ⚠️ **커밋 전 검증 필수**: 받은 뒤 MCP `call_api` 로 라이브 A/B(현재가·잔고)를 확인하고 커밋하세요. 도메인 재생성이 회귀할 수 있으므로, 번들은 이 **검증 게이트**를 거쳐 반영합니다(런타임은 항상 번들을 읽습니다).
+- **일부러 빼는 API**(토큰 발급 · 종료 예정 API)는 [`scripts/sync_specs.mjs`](scripts/sync_specs.mjs) 의 `EXCLUDED` **한 곳**에 이유와 함께 둡니다.
+  번들에 이유가 기록되므로, 사용자가 부르면 서버가 대체 API 를 알려줍니다.
+- `operationId` 는 경로로 만듭니다(`/krstock/quote/v1/currentPrice` → `krstockQuoteCurrentPrice`). 예전 도메인 명세의 이름과 같은 규칙입니다.
 
-수동으로 `openapi.json` 을 `specs/` 에 `<도메인>.openapi.json` 이름으로 넣어도 됩니다. 예:
+> ⚠️ **커밋 전 검증 필수**: 받은 뒤 `--out` 으로 지금 번들과 비교하고, MCP `call_api` 로 라이브 A/B(현재가·잔고)를 확인하고 커밋하세요.
+> 도메인 재생성이 회귀하거나 `llms-full.txt` 형식이 바뀔 수 있으므로, 번들은 이 **검증 게이트**를 거쳐 반영합니다(런타임은 항상 번들을 읽습니다).
 
 ```
 specs/
+  common.openapi.json    ← 현재 포함 (공통: 계좌·거래내역·통합 손익)
   krstock.openapi.json   ← 현재 포함 (국내주식)
   gbstock.openapi.json   ← 현재 포함 (해외주식)
-  krfuture.openapi.json  ← 추가 시 국내파생 자동 노출
+  krfuture.openapi.json  ← npm run sync:specs krfuture 로 추가하면 국내파생 자동 노출
 ```
 
 메타 도구(`list_apis`/`describe_api`/`call_api`)는 코드 수정 없이 새 자산군을 자동 인식합니다. (단축 도구는 자산군별로 추가 구현 가능)
@@ -313,12 +327,12 @@ specs/
 | [`src/client.ts`](src/client.ts) | REST 호출 · `Input_0` 봉투 · 오류 메시지 추출 (업무 판정 없음 — 응답 그대로 전달) |
 | [`src/auth.ts`](src/auth.ts) | 토큰 발급·캐시(24h) |
 | [`src/config.ts`](src/config.ts) | 환경변수 로드 · **호스트 가드**(오타 차단) |
-| [`src/spec.ts`](src/spec.ts) | 번들 `openapi.json` 파싱 |
+| [`src/spec.ts`](src/spec.ts) | 번들(`specs/`) 읽기 · 일부러 뺀 API 안내 |
 | [`scripts/selftest.mjs`](scripts/selftest.mjs) | 연결 검증 |
-| [`scripts/sync_specs.mjs`](scripts/sync_specs.mjs) | 도메인에서 명세 재동기화(`npm run sync:specs`) |
+| [`scripts/sync_specs.mjs`](scripts/sync_specs.mjs) | 도메인 `llms-full.txt` → 번들 변환(`npm run sync:specs`) · 제외 목록 `EXCLUDED` |
 | [`.env.example`](.env.example) | 설정 양식 |
 
-> `specs/` 에는 자산군 `openapi.json` 이 번들돼 있습니다(도메인 명세의 사본). **정본은 도메인**입니다 —
+> `specs/` 에는 도메인 자산군 `llms-full.txt` 를 변환한 명세가 번들돼 있습니다. **정본은 도메인**입니다 —
 > [llms.txt](https://www.nhplug.com/llms.txt) (N2: [n2plug.com/llms.txt](https://www.n2plug.com/llms.txt))
 
 **파이썬으로 개발하시려면** → [nhplug-sdk](https://github.com/PLUG-OpenAPI/nhplug-sdk) ·

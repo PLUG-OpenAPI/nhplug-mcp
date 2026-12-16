@@ -53,15 +53,25 @@ function extractInputFields(op: any): FieldInfo[] {
   });
 }
 
+/** 번들에서 일부러 뺀 API(종료 예정 등) — sync_specs.mjs 가 `x-excluded` 로 기록한다. */
+export interface ExcludedApi {
+  operationId: string;
+  path: string;
+  reason: string;
+}
+
 let cache: ApiOperation[] | null = null;
+let excludedCache: ExcludedApi[] = [];
 
 export function loadOperations(): ApiOperation[] {
   if (cache) return cache;
   const ops: ApiOperation[] = [];
+  const excluded: ExcludedApi[] = [];
   const files = readdirSync(SPEC_DIR).filter((f) => f.endsWith(".openapi.json"));
   for (const file of files) {
     const domain = file.replace(/\.openapi\.json$/, "");
     const doc = JSON.parse(readFileSync(join(SPEC_DIR, file), "utf-8"));
+    excluded.push(...(doc["x-excluded"] ?? []));
     const paths = doc.paths ?? {};
     for (const [path, methods] of Object.entries<any>(paths)) {
       const op = methods.post;
@@ -81,12 +91,20 @@ export function loadOperations(): ApiOperation[] {
     }
   }
   cache = ops;
+  excludedCache = excluded;
   return ops;
 }
 
 export function findOperation(operationId: string): ApiOperation | undefined {
   const target = operationId.toLowerCase();
   return loadOperations().find((o) => o.operationId.toLowerCase() === target);
+}
+
+/** 찾지 못한 operationId 가 일부러 뺀 API 인지 — 맞으면 이유(대체 API)를 돌려준다. */
+export function findExcluded(operationId: string): ExcludedApi | undefined {
+  loadOperations();
+  const target = operationId.toLowerCase();
+  return excludedCache.find((o) => o.operationId.toLowerCase() === target);
 }
 
 export function listDomains(): string[] {
