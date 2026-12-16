@@ -23,7 +23,7 @@ NH투자증권 Open API 를 **Claude Desktop · ChatGPT 데스크톱** 등 MCP �
 > 현재 버전은 **공통(common)·국내주식(krstock)·해외주식(gbstock)** 자산군을 포함합니다. 다른 자산군은 `sync:specs` 로 추가하면 확장됩니다(맨 아래 참고).
 >
 > 📢 **손익 조회 API 변경 (2026-11-19)** — 국내·해외주식 손익은 **통합 손익 API**(`commonInquiryTradingPnl`·`commonInquiryDailyTradingPnl`·`commonInquiryPeriodPnl`·`commonInquiryPeriodPnlDetail`)로 조회하세요.
-> 종료 예정인 기존 손익 API 5종(국내 `dailyPnl`·`tradingPnl`·`dailyTradingPnl` / 해외 `periodPnl`·`periodPnlDetail`)은 이 MCP 에서 **뺐습니다** — 부르면 대체 API 를 알려줍니다.
+> **2026-12-20 삭제**되는 기존 손익 API 5종(국내 `dailyPnl`·`tradingPnl`·`dailyTradingPnl` / 해외 `periodPnl`·`periodPnlDetail`)은 이 MCP 에서 **뺐습니다** — 부르면 대체 API 를 알려줍니다.
 > ⚠️ 통합 API 는 응답 블록 순서가 기존과 **반대**입니다(`Output_0`=목록 · `Output_1`=합계).
 
 ### AI·에이전트로 개발한다면

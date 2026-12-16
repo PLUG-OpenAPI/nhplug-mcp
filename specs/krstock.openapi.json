@@ -12,17 +12,17 @@
     {
       "operationId": "krstockInquiryDailyPnl",
       "path": "/krstock/inquiry/v1/dailyPnl",
-      "reason": "종료 예정 → /common/inquiry/v1/periodPnl"
+      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl"
     },
     {
       "operationId": "krstockInquiryTradingPnl",
       "path": "/krstock/inquiry/v1/tradingPnl",
-      "reason": "종료 예정 → /common/inquiry/v1/tradingPnl"
+      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/tradingPnl"
     },
     {
       "operationId": "krstockInquiryDailyTradingPnl",
       "path": "/krstock/inquiry/v1/dailyTradingPnl",
-      "reason": "종료 예정 → /common/inquiry/v1/dailyTradingPnl"
+      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/dailyTradingPnl"
     }
   ],
   "paths": {

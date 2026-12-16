@@ -12,12 +12,12 @@
     {
       "operationId": "gbstockInquiryPeriodPnl",
       "path": "/gbstock/inquiry/v1/periodPnl",
-      "reason": "종료 예정 → /common/inquiry/v1/periodPnl"
+      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl"
     },
     {
       "operationId": "gbstockInquiryPeriodPnlDetail",
       "path": "/gbstock/inquiry/v1/periodPnlDetail",
-      "reason": "종료 예정 → /common/inquiry/v1/periodPnlDetail"
+      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnlDetail"
     }
   ],
   "paths": {

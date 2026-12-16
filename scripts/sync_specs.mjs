@@ -26,12 +26,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
  */
 const EXCLUDED = {
   "/oauth2/token": "토큰 발급은 MCP 서버가 자동 처리한다 — 도구로 부르면 안 된다",
-  // 2026-11-19 국내·해외주식 통합 손익 API 로 대체 — 기존 API 는 종료 예정(고객 공지: 12/1 까지 병행)
-  "/krstock/inquiry/v1/dailyPnl": "종료 예정 → /common/inquiry/v1/periodPnl",
-  "/krstock/inquiry/v1/tradingPnl": "종료 예정 → /common/inquiry/v1/tradingPnl",
-  "/krstock/inquiry/v1/dailyTradingPnl": "종료 예정 → /common/inquiry/v1/dailyTradingPnl",
-  "/gbstock/inquiry/v1/periodPnl": "종료 예정 → /common/inquiry/v1/periodPnl",
-  "/gbstock/inquiry/v1/periodPnlDetail": "종료 예정 → /common/inquiry/v1/periodPnlDetail",
+  // 2026-11-19 국내·해외주식 통합 손익 API 로 대체 — 기존 API 는 2026-12-20 삭제(도메인팀 확인).
+  // 🔴 이유 문자열은 「종료」로 시작해야 한다 — SDK 일관성 검사가 이 목록을 「종료」로 찾아 읽는다.
+  "/krstock/inquiry/v1/dailyPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl",
+  "/krstock/inquiry/v1/tradingPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/tradingPnl",
+  "/krstock/inquiry/v1/dailyTradingPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/dailyTradingPnl",
+  "/gbstock/inquiry/v1/periodPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl",
+  "/gbstock/inquiry/v1/periodPnlDetail": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnlDetail",
 };
 
 /** 경로 규칙으로 만들 수 없는 operationId (도메인 명세의 이름을 그대로 유지). */
