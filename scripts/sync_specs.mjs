@@ -22,17 +22,18 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 /**
  * 번들에서 뺄 API — 이유를 함께 적는다. 도메인 llms-full 에 남아 있어도 MCP 도구로는 노출하지 않는다.
- * 🔴 종료 API 는 도메인이 목록에서 지우면 여기서도 지운다(남겨 둬도 무해).
+ * 도메인에서 **이미 삭제된** API 도 여기 남겨 둔다 → 원본에 없어도 번들 `x-excluded` 에 기록되어,
+ * 옛 지식을 가진 AI 가 부르면 서버가 「없는 API」 대신 대체 API 를 알려준다.
+ * 🔴 삭제·종료 API 의 이유 문자열은 「종료」로 시작해야 한다 — SDK 일관성 검사가 이 목록을 「종료」로 찾아 읽는다.
  */
 const EXCLUDED = {
   "/oauth2/token": "토큰 발급은 MCP 서버가 자동 처리한다 — 도구로 부르면 안 된다",
-  // 2026-11-19 국내·해외주식 통합 손익 API 로 대체 — 기존 API 는 2026-12-20 삭제(도메인팀 확인).
-  // 🔴 이유 문자열은 「종료」로 시작해야 한다 — SDK 일관성 검사가 이 목록을 「종료」로 찾아 읽는다.
-  "/krstock/inquiry/v1/dailyPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl",
-  "/krstock/inquiry/v1/tradingPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/tradingPnl",
-  "/krstock/inquiry/v1/dailyTradingPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/dailyTradingPnl",
-  "/gbstock/inquiry/v1/periodPnl": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl",
-  "/gbstock/inquiry/v1/periodPnlDetail": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnlDetail",
+  // 2026-11-19 국내·해외주식 통합 손익 API 로 대체 — 기존 API 는 2026-12-20 삭제됨(261218 명세에서 빠짐 · 서버 404 IGW40401 확인).
+  "/krstock/inquiry/v1/dailyPnl": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnl",
+  "/krstock/inquiry/v1/tradingPnl": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/tradingPnl",
+  "/krstock/inquiry/v1/dailyTradingPnl": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/dailyTradingPnl",
+  "/gbstock/inquiry/v1/periodPnl": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnl",
+  "/gbstock/inquiry/v1/periodPnlDetail": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnlDetail",
 };
 
 /** 경로 규칙으로 만들 수 없는 operationId (도메인 명세의 이름을 그대로 유지). */
@@ -121,6 +122,13 @@ export function toOpenApi(domain, parsed, sourceUrl) {
       },
     };
   }
+  // 도메인 원본에서 이미 빠진(삭제된) API — 이 자산군 경로면 안내용으로 기록만 남긴다.
+  for (const [path, reason] of Object.entries(EXCLUDED)) {
+    if (path.startsWith(`/${domain}/`) && !excluded.some((e) => e.path === path)) {
+      skipped.push(`${path} — ${reason} (원본에 없음 · 안내만 기록)`);
+      excluded.push({ operationId: operationIdOf(path), path, reason });
+    }
+  }
   return {
     doc: {
       openapi: "3.0.3",
@@ -185,7 +193,8 @@ async function main() {
   console.log(ok
     ? "\n완료 ✅  ⚠️ 커밋 전 라이브 검증(현재가·잔고 A/B)을 반드시 거치세요."
     : "\n일부 실패 ✗  네트워크·자산명·형식 변경을 확인하세요.");
-  process.exit(ok ? 0 : 1);
+  // process.exit() 를 바로 부르면 Node 24(Windows)에서 fetch 핸들 정리 중 libuv assertion 이 난다 → 코드만 지정하고 자연 종료.
+  process.exitCode = ok ? 0 : 1;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

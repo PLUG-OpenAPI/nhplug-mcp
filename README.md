@@ -22,8 +22,8 @@ NH투자증권 Open API 를 **Claude Desktop · ChatGPT 데스크톱** 등 MCP �
 
 > 현재 버전은 **공통(common)·국내주식(krstock)·해외주식(gbstock)** 자산군을 포함합니다. 다른 자산군은 `sync:specs` 로 추가하면 확장됩니다(맨 아래 참고).
 >
-> 📢 **손익 조회 API 변경 (2026-11-19)** — 국내·해외주식 손익은 **통합 손익 API**(`commonInquiryTradingPnl`·`commonInquiryDailyTradingPnl`·`commonInquiryPeriodPnl`·`commonInquiryPeriodPnlDetail`)로 조회하세요.
-> **2026-12-20 삭제**되는 기존 손익 API 5종(국내 `dailyPnl`·`tradingPnl`·`dailyTradingPnl` / 해외 `periodPnl`·`periodPnlDetail`)은 이 MCP 에서 **뺐습니다** — 부르면 대체 API 를 알려줍니다.
+> 📢 **손익 조회는 통합 손익 API 로** — 국내·해외주식 손익은 `commonInquiryTradingPnl`·`commonInquiryDailyTradingPnl`·`commonInquiryPeriodPnl`·`commonInquiryPeriodPnlDetail` 로 조회하세요.
+> 기존 손익 API 5종(국내 `dailyPnl`·`tradingPnl`·`dailyTradingPnl` / 해외 `periodPnl`·`periodPnlDetail`)은 **2026-12-20 삭제됐습니다**(서버 404). 이 MCP 에서 부르면 대체 API 를 알려줍니다.
 > ⚠️ 통합 API 는 응답 블록 순서가 기존과 **반대**입니다(`Output_0`=목록 · `Output_1`=합계).
 
 ### AI·에이전트로 개발한다면
@@ -297,8 +297,8 @@ npm run sync:specs common krstock gbstock     # 지정 자산 받기(신규 추�
 node scripts/sync_specs.mjs --out <폴더> ...   # 다른 폴더에 받아 지금 번들과 비교할 때
 ```
 
-- **일부러 빼는 API**(토큰 발급 · 종료 예정 API)는 [`scripts/sync_specs.mjs`](scripts/sync_specs.mjs) 의 `EXCLUDED` **한 곳**에 이유와 함께 둡니다.
-  번들에 이유가 기록되므로, 사용자가 부르면 서버가 대체 API 를 알려줍니다.
+- **일부러 빼는 API**(토큰 발급 · 삭제된 API)는 [`scripts/sync_specs.mjs`](scripts/sync_specs.mjs) 의 `EXCLUDED` **한 곳**에 이유와 함께 둡니다.
+  번들에 이유가 기록되므로, 사용자가 부르면 서버가 대체 API 를 알려줍니다. 도메인 원본에서 이미 빠진 API 도 이 목록에 남겨 두면 안내가 유지됩니다.
 - `operationId` 는 경로로 만듭니다(`/krstock/quote/v1/currentPrice` → `krstockQuoteCurrentPrice`). 예전 도메인 명세의 이름과 같은 규칙입니다.
 
 > ⚠️ **커밋 전 검증 필수**: 받은 뒤 `--out` 으로 지금 번들과 비교하고, MCP `call_api` 로 라이브 A/B(현재가·잔고)를 확인하고 커밋하세요.

@@ -53,7 +53,7 @@ function extractInputFields(op: any): FieldInfo[] {
   });
 }
 
-/** 번들에서 일부러 뺀 API(종료 예정 등) — sync_specs.mjs 가 `x-excluded` 로 기록한다. */
+/** 번들에서 일부러 뺀 API(토큰 발급·삭제된 API 등) — sync_specs.mjs 가 `x-excluded` 로 기록한다. */
 export interface ExcludedApi {
   operationId: string;
   path: string;

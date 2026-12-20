@@ -3,7 +3,7 @@
   "info": {
     "title": "NH Open API — krstock",
     "version": "llms-full",
-    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-03 · hash `ddf849c66432` · 기준: API명세서 261015"
+    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-20 · hash `54fb27169ba5` · 기준: API명세서 261218"
   },
   "x-source": "https://www.nhplug.com/openapi-docs/krstock/llms-full.txt",
   "x-converted-by": "nhplug-mcp scripts/sync_specs.mjs (llms-full.txt → OpenAPI 모양)",
@@ -12,17 +12,17 @@
     {
       "operationId": "krstockInquiryDailyPnl",
       "path": "/krstock/inquiry/v1/dailyPnl",
-      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl"
+      "reason": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnl"
     },
     {
       "operationId": "krstockInquiryTradingPnl",
       "path": "/krstock/inquiry/v1/tradingPnl",
-      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/tradingPnl"
+      "reason": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/tradingPnl"
     },
     {
       "operationId": "krstockInquiryDailyTradingPnl",
       "path": "/krstock/inquiry/v1/dailyTradingPnl",
-      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/dailyTradingPnl"
+      "reason": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/dailyTradingPnl"
     }
   ],
   "paths": {
@@ -291,7 +291,6 @@
           "주문 (Order)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -379,7 +378,6 @@
           "주문 (Order)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -551,7 +549,7 @@
                       },
                       "cor_qty": {
                         "type": "integer",
-                        "description": "정정수량 / 길이 18 / 전체일부구분코드 \"2.일부(잔량)\"인 경우 셋팅"
+                        "description": "취소수량 / 길이 18 / 전체일부구분코드 \"2.일부(잔량)\"인 경우 셋팅"
                       }
                     },
                     "required": [
@@ -577,7 +575,6 @@
           "주문 (Order)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -687,7 +684,6 @@
           "주문 (Order)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -748,7 +744,7 @@
       "post": {
         "operationId": "krstockInquiryDailyOrderExecution",
         "summary": "주식일별주문체결조회",
-        "description": "국내주식 체결내역 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 체결내역 조회 API 입니다. (HTS 8110) 과거 1년분만 조회 가능합니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -789,7 +785,8 @@
                     "required": [
                       "orr_dt",
                       "act_no",
-                      "orr_mkt_cd"
+                      "orr_mkt_cd",
+                      "ost_cns_dit"
                     ]
                   }
                 }
@@ -803,7 +800,7 @@
       "post": {
         "operationId": "krstockInquiryBalance",
         "summary": "주식잔고조회",
-        "description": "국내주식 잔고조회 API 입니다. 순자산금액, 총자산금액, 총매수금액, 총평가금액, 총평가손익 정보는 보유한 잔고를 모두 조회한 이후에 제공됩니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 잔고조회 API 입니다. (HTS 8201) 순자산금액, 총자산금액, 총매수금액, 총평가금액, 총평가손익 정보는 보유한 잔고를 모두 조회한 이후에 제공됩니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -985,7 +982,6 @@
           "조회 (Inquiry)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -1014,7 +1010,7 @@
       "post": {
         "operationId": "krstockInquiryReservedInquiry",
         "summary": "주식예약주문조회",
-        "description": "국내주식 예약주문내역 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 예약주문내역 조회 API 입니다. (HTS 8122)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -1076,7 +1072,7 @@
       "post": {
         "operationId": "krstockInquiryRealizedPnl",
         "summary": "주식잔고조회_실현손익",
-        "description": "국내주식 실현손익 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 실현손익 조회 API 입니다. (HTS 8116)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -1133,7 +1129,7 @@
       "post": {
         "operationId": "krstockInquiryAssetStatus",
         "summary": "투자계좌자산현황조회",
-        "description": "국내주식 자산현황 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 자산현황 조회 API 입니다. (HTS 8655) 순자산금액, 총자산금액, 총매수금액, 총평가금액, 총평가손익 정보는 보유한 자산을 모두 조회한 이후에 제공됩니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -1447,7 +1443,7 @@
       "post": {
         "operationId": "krstockQuoteCurrentInvestor",
         "summary": "주식현재가 투자자",
-        "description": "국내주식 투자자별 거래현황 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 투자자별 거래현황 조회 API 입니다. (HTS 1311)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "시세 (Market Data)"
         ],
@@ -1493,7 +1489,7 @@
       "post": {
         "operationId": "krstockQuotePeriod",
         "summary": "국내주식기간별시세(일/주/월/년)",
-        "description": "국내주식 주기별 시세 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내주식 주기별 시세 조회 API 입니다. (HTS 3601)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "시세 (Market Data)"
         ],
@@ -1563,11 +1559,11 @@
                       },
                       "out1_scale_change": {
                         "type": "string",
-                        "description": "Out1단위변경 / 길이 1 / Out1기준단위 0.변경안함 1.거래량천단위,거래대금백만단위 2.거래량단주,거래대금만백만단위"
+                        "description": "Output_0단위변경 / 길이 1 / Output_0기준단위 0.변경안함 1.거래량천단위,거래대금백만단위 2.거래량단주,거래대금만백만단위"
                       },
                       "out2_scale_change": {
                         "type": "string",
-                        "description": "Out2단위변경 / 길이 1 / Out2기준단위 0.변경안함 1.거래량천단위,거래대금백만단위 2.거래량단주,거래대금만백만단위"
+                        "description": "Output_1단위변경 / 길이 1 / Output_1기준단위 0.변경안함 1.거래량천단위,거래대금백만단위 2.거래량단주,거래대금만백만단위"
                       },
                       "view_main_yn": {
                         "type": "string",

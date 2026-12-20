@@ -3,7 +3,7 @@
   "info": {
     "title": "NH Open API — gbstock",
     "version": "llms-full",
-    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-03 · hash `c8ce72fcc1f7` · 기준: API명세서 261015"
+    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-20 · hash `4230c5d6fc73` · 기준: API명세서 261218"
   },
   "x-source": "https://www.nhplug.com/openapi-docs/gbstock/llms-full.txt",
   "x-converted-by": "nhplug-mcp scripts/sync_specs.mjs (llms-full.txt → OpenAPI 모양)",
@@ -12,12 +12,12 @@
     {
       "operationId": "gbstockInquiryPeriodPnl",
       "path": "/gbstock/inquiry/v1/periodPnl",
-      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnl"
+      "reason": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnl"
     },
     {
       "operationId": "gbstockInquiryPeriodPnlDetail",
       "path": "/gbstock/inquiry/v1/periodPnlDetail",
-      "reason": "종료(2026-12-20 삭제) → /common/inquiry/v1/periodPnlDetail"
+      "reason": "종료(2026-12-20 삭제됨) → /common/inquiry/v1/periodPnlDetail"
     }
   ],
   "paths": {
@@ -293,71 +293,71 @@
                     "properties": {
                       "act_no": {
                         "type": "string",
-                        "description": "act_no / 길이 11 / /n2/acctinfo 의 acct_no 사용 (운영은 acct_type=01·02, 모의투자는 03 계좌만 유효)"
+                        "description": "계좌번호 / 길이 11 / /n2/acctinfo 의 acct_no 사용 (운영은 acct_type=01·02, 모의투자는 03 계좌만 유효)"
                       },
                       "fc_sec_trd_nat_cd": {
                         "type": "string",
-                        "description": "fc_sec_trd_nat_cd / 길이 3 / 200.미국 070.일본 120.홍콩 160.상해 170.심천"
+                        "description": "외화증권거래국가코드 / 길이 3 / 200.미국 070.일본 120.홍콩 160.상해 170.심천"
                       },
                       "iem_cd": {
                         "type": "string",
-                        "description": "tck_iem_cd / 길이 12 / 예시> 미국주식 APPLE인 경우, AAPL"
+                        "description": "종목코드 / 길이 12 / 예시> 미국주식 APPLE인 경우, AAPL"
                       },
                       "oss_sby_dit_cd": {
                         "type": "string",
-                        "description": "oss_sby_dit_cd / 길이 1 / 1.매도 2.매수"
+                        "description": "해외증권매매구분코드 / 길이 1 / 1.매도 2.매수"
                       },
                       "orr_qty": {
                         "type": "integer",
-                        "description": "orr_qty / 길이 18"
+                        "description": "주문수량 / 길이 18"
                       },
                       "fc_orr_uit_pr": {
                         "type": "number",
-                        "description": "fc_orr_uit_pr / 길이 15.6"
+                        "description": "외화주문단가 / 길이 15.6"
                       },
                       "nmn_pr_tp_cd": {
                         "type": "string",
-                        "description": "nmn_pr_tp_cd / 길이 2 / 00.지정가 03.시장가 61.프리마켓(지정가) 11.LOO(장개시 지정가) 12.LOC(장마감 지정가) 13.MOO(장개시 시장가) 14.MOC(장마감 시장가) 15.STOP(시장가) 16.STOP LIMIT(지정가) TW.TWAP(시장가) VW.VWAP(시장가) TL.TWAP(지정가) VL.VWAP(지정가)"
+                        "description": "호가유형코드 / 길이 2 / 00.지정가 03.시장가 61.프리마켓(지정가) 11.LOO(장개시 지정가) 12.LOC(장마감 지정가) 13.MOO(장개시 시장가) 14.MOC(장마감 시장가) 15.STOP(시장가) 16.STOP LIMIT(지정가) TW.TWAP(시장가) VW.VWAP(시장가) TL.TWAP(지정가) VL.VWAP(지정가)"
                       },
                       "oss_orr_knd_cd": {
                         "type": "string",
-                        "description": "oss_orr_knd_cd / 길이 1 / 1.GTS주문(해외투자전략코드가 0 또는 미국시장주문) 2.기타자동주문"
+                        "description": "해외증권주문종류코드 / 길이 1 / 1.GTS주문(해외투자전략코드가 0 또는 미국시장주문) 2.기타자동주문"
                       },
                       "ose_ivs_sgy_cd": {
                         "type": "string",
-                        "description": "ose_ivs_sgy_cd / 길이 1 / 0.일반 1.VWAP(미국만 가능) 2.TWAP(미국만 가능)"
+                        "description": "해외투자전략코드 / 길이 1 / 0.일반 1.VWAP(미국만 가능) 2.TWAP(미국만 가능)"
                       },
                       "bkg_orr_tp_cd": {
                         "type": "string",
-                        "description": "bkg_orr_tp_cd / 길이 1 / 1.일반예약 2.잔량주문 3.지정수량주문"
+                        "description": "예약주문유형코드 / 길이 1 / 1.일반예약 2.잔량주문 3.지정수량주문"
                       },
                       "bkg_orr_sta_dt": {
                         "type": "string",
-                        "description": "bkg_orr_sta_dt / 길이 8 / YYYYMMDD"
+                        "description": "예약주문시작일자 / 길이 8 / YYYYMMDD"
                       },
                       "bkg_orr_end_dt": {
                         "type": "string",
-                        "description": "bkg_orr_end_dt / 길이 8 / YYYYMMDD"
+                        "description": "예약주문종료일자 / 길이 8 / YYYYMMDD"
                       },
                       "wtm_cur_knd_cd": {
                         "type": "string",
-                        "description": "wtm_cur_knd_cd / 길이 1 / 1.거래국가통화 2.원화"
+                        "description": "증거금통화종류코드 / 길이 1 / 1.거래국가통화 2.원화"
                       },
                       "fc_stop_orr_bse_pr": {
                         "type": "number",
-                        "description": "fc_stop_orr_bse_pr / 길이 15.6 / 호가유형코드 15.STOP(시장가), 16.STOP LIMIT(지정가) 의 경우에만 입력"
+                        "description": "외화STOP주문기준가격 / 길이 15.6 / 호가유형코드 15.STOP(시장가), 16.STOP LIMIT(지정가) 의 경우에만 입력"
                       },
                       "orr_pdt_dit_cd": {
                         "type": "string",
-                        "description": "orr_pdt_dit_cd / 길이 2 / 00.해당없음 02.교체예약주문 03.미국Stop예약주문"
+                        "description": "주문상품구분코드 / 길이 2 / 00.해당없음 02.교체예약주문 03.미국Stop예약주문"
                       },
                       "lon_dt": {
                         "type": "string",
-                        "description": "lon_dt / 길이 8 / YYYYMMDD"
+                        "description": "대출일자 / 길이 8 / YYYYMMDD"
                       },
                       "cfd_lon_cd": {
                         "type": "string",
-                        "description": "cfd_lon_cd / 길이 2 / 00.현금 19.해외주식담보대출"
+                        "description": "신용대출코드 / 길이 2 / 00.현금 19.해외주식담보대출"
                       }
                     },
                     "required": [
@@ -440,7 +440,7 @@
       "post": {
         "operationId": "gbstockInquiryBuyableAmount",
         "summary": "해외주식 매수가능금액·수량 / 매도가능수량 조회",
-        "description": "처리구분(pcs_dit)으로 매수·매도를 모두 조회합니다. 1.매수가능금액 2.매수가능수량 3.매도가능수량 4.예약매수금액/수량 5.예약매도수량. (국내주식은 buyableQuantity/sellableQuantity 로 API 가 분리되어 있으나, 해외주식은 이 API 하나로 통합되어 있습니다.)  해외주식 매수/매도 가능 수량/금액 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "처리구분(pcs_dit)으로 매수·매도를 모두 조회합니다. 1.매수가능금액 2.매수가능수량 3.매도가능수량. (국내주식은 buyableQuantity/sellableQuantity 로 API 가 분리되어 있으나, 해외주식은 이 API 하나로 통합되어 있습니다.)  해외주식 매수/매도 가능 수량/금액 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -463,7 +463,7 @@
                       },
                       "pcs_dit": {
                         "type": "string",
-                        "description": "처리구분 / 길이 1 / 1.매수가능금액조회 2.매수가능수량조회 3.매도가능수량조회 4.예약매수금액/수량 5.예약매도수량"
+                        "description": "처리구분 / 길이 1 / 1.매수가능금액조회 2.매수가능수량조회 3.매도가능수량조회"
                       },
                       "fc_sec_trd_nat_cd": {
                         "type": "string",
@@ -481,10 +481,6 @@
                         "type": "string",
                         "description": "증거금통화종류코드 / 길이 1 / 1.거래국가통화 2.원화 3.기타통화 4.거래국가통화(통합금거금가능금미포함)"
                       },
-                      "oss_orr_knd_cd": {
-                        "type": "string",
-                        "description": "해외증권주문종류코드 / 길이 1 / 1.GTS(미국시장주문) 2.기타자동 3.기타수동"
-                      },
                       "ahi_nmn_pr_tp_cd": {
                         "type": "string",
                         "description": "현물호가유형코드 / 길이 2 / 00.지정가 03.시장가 61.프리마켓(지정가) 62.애프터마켓(지정가) 63.주간거래(지정가) 11.LOO(장개시 지정가) 12.LOC(장마감 지정가) 13.MOO(장개시 시장가) 14.MOC(장마감 시장가) 15.STOP(시장가) 16.STOP LIMIT(지정가) TW.TWAP(시장가) VW.VWAP(시장가) TL.TWAP(지정가) VL.VWAP(지정가)"
@@ -496,6 +492,10 @@
                       "lon_dt": {
                         "type": "string",
                         "description": "대출일자 / 길이 8 / YYYYMMDD"
+                      },
+                      "orr_amt": {
+                        "type": "number",
+                        "description": "주문금액 / 길이 24.6"
                       }
                     },
                     "required": [
@@ -504,7 +504,6 @@
                       "fc_sec_trd_nat_cd",
                       "iem_cd",
                       "wtm_cur_knd_cd",
-                      "oss_orr_knd_cd",
                       "ahi_nmn_pr_tp_cd"
                     ]
                   }
@@ -519,7 +518,7 @@
       "post": {
         "operationId": "gbstockInquiryUnexecuted",
         "summary": "해외주식 주문체결내역",
-        "description": "주문별 체결수량·체결가격·미체결주문수량을 포함한 **주문·체결 내역 조회** 입니다. URI 의 `unexecuted` 는 서버 경로일 뿐이며, 실제로는 체결·미체결 내역을 모두 반환합니다. (주문 접수 API 아님, 조회 전용)  해외주식 주문체결내역 조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "주문별 체결수량·체결가격·미체결주문수량을 포함한 **주문·체결 내역 조회** 입니다. URI 의 `unexecuted` 는 서버 경로일 뿐이며, 실제로는 체결·미체결 내역을 모두 반환합니다. (주문 접수 API 아님, 조회 전용)  해외주식 주문체결내역 조회 API 입니다. (HTS 6065)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -538,7 +537,7 @@
                     "properties": {
                       "orr_dt": {
                         "type": "string",
-                        "description": "주문일자 / 길이 8"
+                        "description": "주문일자 / 길이 8 / 현지시장 영업일 기준"
                       },
                       "act_no": {
                         "type": "string",
@@ -548,9 +547,9 @@
                         "type": "string",
                         "description": "종목코드 / 길이 12 / 예시> 미국주식 APPLE인 경우, AAPL"
                       },
-                      "oss_sby_dit_cd": {
+                      "sby_dit_cd": {
                         "type": "string",
-                        "description": "해외증권매매구분코드 / 길이 1 / 0.전체 1.매도 2.매수"
+                        "description": "매매구분코드 / 길이 1 / 0.전체 1.매도 2.매수"
                       },
                       "sot_dit": {
                         "type": "string",
@@ -563,16 +562,12 @@
                       "ost_cns_dit": {
                         "type": "string",
                         "description": "체결구분 / 길이 1 / 0.전체 1.체결 2.미체결"
-                      },
-                      "ove_qty_dit_cd": {
-                        "type": "string",
-                        "description": "해외주식수량구분코드 / 길이 1"
                       }
                     },
                     "required": [
                       "orr_dt",
                       "act_no",
-                      "oss_sby_dit_cd",
+                      "sby_dit_cd",
                       "sot_dit",
                       "ost_cns_dit"
                     ]
@@ -588,7 +583,7 @@
       "post": {
         "operationId": "gbstockInquiryBalance",
         "summary": "해외주식 잔고",
-        "description": "해외주식 잔고조회 API 입니다.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "해외주식 잔고조회 API 입니다. (HTS 6064)  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -675,7 +670,7 @@
                       },
                       "iem_cd": {
                         "type": "string",
-                        "description": "티커종목코드 / 길이 12 / 예시> 미국주식 APPLE인 경우, AAPL"
+                        "description": "종목코드 / 길이 12 / 예시> 미국주식 APPLE인 경우, AAPL"
                       },
                       "sby_dit_cd": {
                         "type": "string",
@@ -683,19 +678,19 @@
                       },
                       "bkg_orr_can_yn": {
                         "type": "string",
-                        "description": "예약주문취소여부 / 길이 1 / 0.전체 1.접수 2.취소 3.주문전송 4.주문확인 5.실행거부 6.실행거부(현지) 7.완료"
-                      },
-                      "oss_orr_knd_cd": {
-                        "type": "string",
-                        "description": "해외증권주문종류코드 / 길이 1 / 0.전체 1.GTS(미국시장주문) 2.기타자동 3.기타수동"
+                        "description": "예약주문취소여부 / 길이 1 / 0.전체 Y.취소 N.정상"
                       },
                       "bkg_orr_tp_cd": {
                         "type": "string",
-                        "description": "예약주문유형코드 / 길이 1 / 0.전체 1.일반예약 2.기간잔량 3.기간지정 4.증거금징수"
+                        "description": "예약주문유형코드 / 길이 1 / 0.전체 1.일반예약 2.기간잔량 3.기간지정"
                       },
                       "wtm_cur_knd_cd": {
                         "type": "string",
                         "description": "증거금통화종류코드 / 길이 1 / 0.전체 1.거래국가통화 2.원화"
+                      },
+                      "qty_amt_dit_cd": {
+                        "type": "string",
+                        "description": "수량금액구분코드 / 길이 1 / 0.전체 1.수량주문 2.금액주문"
                       }
                     },
                     "required": [
@@ -704,9 +699,9 @@
                       "act_no",
                       "sby_dit_cd",
                       "bkg_orr_can_yn",
-                      "oss_orr_knd_cd",
                       "bkg_orr_tp_cd",
-                      "wtm_cur_knd_cd"
+                      "wtm_cur_knd_cd",
+                      "qty_amt_dit_cd"
                     ]
                   }
                 }
@@ -725,7 +720,6 @@
           "조회 (Inquiry)"
         ],
         "x-environments": [
-          "mock",
           "live"
         ],
         "requestBody": {
@@ -1046,7 +1040,7 @@
                     "properties": {
                       "iem_cd": {
                         "type": "string",
-                        "description": "SYMBOL / 길이 14 / 지수코드"
+                        "description": "종목코드 / 길이 14 / 지수코드"
                       },
                       "end_dt": {
                         "type": "string",

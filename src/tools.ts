@@ -4,7 +4,7 @@ import type { Config } from "./config.js";
 import { callRest } from "./client.js";
 import { loadOperations, findOperation, findExcluded, listDomains } from "./spec.js";
 
-/** 없는 operationId — 일부러 뺀 API(종료 예정 등)면 대체 API 를 알려준다. */
+/** 없는 operationId — 일부러 뺀 API(삭제된 API 등)면 대체 API 를 알려준다. */
 function notFound(operationId: string) {
   const ex = findExcluded(operationId);
   if (ex) return errorResult(`'${operationId}'(${ex.path}) 는 이 MCP 에서 제공하지 않습니다 — ${ex.reason}. list_apis 로 확인하세요.`);

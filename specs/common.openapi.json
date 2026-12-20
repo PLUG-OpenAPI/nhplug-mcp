@@ -3,7 +3,7 @@
   "info": {
     "title": "NH Open API — common",
     "version": "llms-full",
-    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-03 · hash `b0c02c6b0d6b` · 기준: API명세서 261015"
+    "description": "이 자산군의 엔드포인트·요청/응답 필드 정본. 인증·응답 봉투·성공 판정·유량 등 공통 규약은 https://www.nhplug.com/llms.txt 를 먼저 읽으세요.\n표기: `필드`* 필수 · (정수)/(실수) 숫자 타입, 표기 없으면 문자열 · 길이 · 설명. 응답 블록은 (객체)/(배열).\n생성일: 2026-12-20 · hash `f2243a914626` · 기준: API명세서 261218"
   },
   "x-source": "https://www.nhplug.com/openapi-docs/common/llms-full.txt",
   "x-converted-by": "nhplug-mcp scripts/sync_specs.mjs (llms-full.txt → OpenAPI 모양)",
@@ -170,7 +170,7 @@
       "post": {
         "operationId": "commonInquiryTradingPnl",
         "summary": "종목별실현손익현황조회",
-        "description": "국내/해외주식 통합 종목별 손익현황 API 입니다. (HTS 8229) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  국내주식 `/krstock/inquiry/v1/tradingPnl` 대신 사용을 권장합니다(국내·해외주식 통합). 응답은 `Output_0`=목록(배열) · `Output_1`=합계(객체)로 기존 API와 블록 순서가 반대입니다. 국내만 조회: `dmt_ose_dit_cd=1`·`fc_sec_trd_nat_cd=000` / 해외만 조회: `dmt_ose_dit_cd=2`.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내/해외주식 통합 종목별 손익현황 API 입니다. (HTS 8229) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  응답은 `Output_0`=목록(배열) · `Output_1`=합계(객체)입니다. 국내만 조회: `dmt_ose_dit_cd=1`·`fc_sec_trd_nat_cd=000` / 해외만 조회: `dmt_ose_dit_cd=2`.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -193,7 +193,7 @@
                       },
                       "iem_cd": {
                         "type": "string",
-                        "description": "티커종목코드 / 길이 12 / 예시> NH투자증권인 경우, 005940 * 국내주식 조회 시 '국내해외구분코드' 1 필수 지정 해외주식 조회 시 '국내해외구분코드' 2 필수 지정"
+                        "description": "종목코드 / 길이 12 / 예시> NH투자증권인 경우, 005940 * 국내주식 조회 시 '국내해외구분코드' 1 필수 지정 해외주식 조회 시 '국내해외구분코드' 2 필수 지정"
                       },
                       "iqr_sta_dt": {
                         "type": "string",
@@ -245,7 +245,7 @@
       "post": {
         "operationId": "commonInquiryDailyTradingPnl",
         "summary": "종목별실현손익일별매매내역조회",
-        "description": "국내/해외주식 통합 종목별 실현손익 일별 매매내역 현황 API 입니다. (HTS 8229) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  국내주식 `/krstock/inquiry/v1/dailyTradingPnl` 대신 사용을 권장합니다(국내·해외주식 통합). 국내 종목은 `fc_sec_trd_nat_cd=000`, 해외 종목은 해당 국가코드.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내/해외주식 통합 종목별 실현손익 일별 매매내역 현황 API 입니다. (HTS 8229) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  국내 종목은 `fc_sec_trd_nat_cd=000`, 해외 종목은 해당 국가코드.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -312,7 +312,7 @@
       "post": {
         "operationId": "commonInquiryPeriodPnl",
         "summary": "기간손익",
-        "description": "국내/해외주식 기간별 손익 조회 API 입니다. (HTS 8224) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  국내주식 `/krstock/inquiry/v1/dailyPnl` · 해외주식 `/gbstock/inquiry/v1/periodPnl` 대신 사용을 권장합니다(국내·해외주식 통합). 응답은 `Output_0`=목록(배열) · `Output_1`=합계(객체)로 기존 API와 블록 순서가 반대입니다. 국내만 조회: `dmt_ose_dit_cd=1`·`fc_sec_trd_nat_cd=000` / 해외만 조회: `dmt_ose_dit_cd=2`.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내/해외주식 기간별 손익 조회 API 입니다. (HTS 8224) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  응답은 `Output_0`=목록(배열) · `Output_1`=합계(객체)입니다. 국내만 조회: `dmt_ose_dit_cd=1`·`fc_sec_trd_nat_cd=000` / 해외만 조회: `dmt_ose_dit_cd=2`.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
@@ -335,7 +335,7 @@
                       },
                       "iem_cd": {
                         "type": "string",
-                        "description": "티커종목코드 / 길이 12 / 예시> NH투자증권인 경우, 005940 * 국내주식 조회 시 '국내해외구분코드' 1 필수 지정 해외주식 조회 시 '국내해외구분코드' 2 필수 지정"
+                        "description": "종목코드 / 길이 12 / 예시> NH투자증권인 경우, 005940 * 국내주식 조회 시 '국내해외구분코드' 1 필수 지정 해외주식 조회 시 '국내해외구분코드' 2 필수 지정"
                       },
                       "iqr_sta_dt": {
                         "type": "string",
@@ -387,7 +387,7 @@
       "post": {
         "operationId": "commonInquiryPeriodPnlDetail",
         "summary": "기간손익 상세",
-        "description": "국내/해외주식 기간별 손익 상세조회 API 입니다. (HTS 8224) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  해외주식 `/gbstock/inquiry/v1/periodPnlDetail` 대신 사용을 권장합니다(국내·해외주식 통합). 국내 종목은 `fc_sec_trd_nat_cd=000`, 해외 종목은 해당 국가코드.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
+        "description": "국내/해외주식 기간별 손익 상세조회 API 입니다. (HTS 8224) 수수료율을 가정하여 계산하므로 매매비용 및 실현손익이 실제와 차이가 발생할 수 있습니다.  국내 종목은 `fc_sec_trd_nat_cd=000`, 해외 종목은 해당 국가코드.  응답 블록은 **데이터가 있을 때만 내려옵니다.** 블록이 없을 수 있으니 존재 여부를 먼저 확인하세요.",
         "tags": [
           "조회 (Inquiry)"
         ],
