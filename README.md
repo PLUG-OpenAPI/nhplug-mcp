@@ -307,7 +307,8 @@ node scripts/sync_specs.mjs --out <폴더> ...   # 다른 폴더에 받아 지�
 - `operationId` 는 경로로 만듭니다(`/krstock/quote/v1/currentPrice` → `krstockQuoteCurrentPrice`). 예전 도메인 명세의 이름과 같은 규칙입니다.
 
 > ⚠️ **커밋 전 검증 필수**: 받은 뒤 `--out` 으로 지금 번들과 비교하고, MCP `call_api` 로 라이브 A/B(현재가·잔고)를 확인하고 커밋하세요.
-> 🔴 **`specs/`·`src/` 를 바꾸면 버전을 올립니다** — `npm version patch --no-git-tag-version`. 버전이 올라야 이미 실행 중인 사용자 MCP 가 「앱을 다시 시작하세요」 안내를 냅니다.
+> 🔴 **버전은 사용자가 꼭 업데이트를 받아야 할 때만 올립니다** — API 스펙 변경으로 호출이 달라질 때(API 추가·삭제, 입력 필드·필수·타입 변경).
+> `npm version patch --no-git-tag-version`. 버전이 올라야 실행 중인 사용자 MCP 가 「앱을 다시 시작하세요」 안내를 냅니다. 설명문·문서만 바뀐 경우는 올리지 않습니다.
 > 도메인 재생성이 회귀하거나 `llms-full.txt` 형식이 바뀔 수 있으므로, 번들은 이 **검증 게이트**를 거쳐 반영합니다(런타임은 항상 번들을 읽습니다).
 
 ```

@@ -192,7 +192,8 @@ async function main() {
   for (const d of domains) ok = (await syncOne(d, outDir)) && ok;
   console.log(ok
     ? "\n완료 ✅  ⚠️ 커밋 전 라이브 검증(현재가·잔고 A/B)을 반드시 거치세요." +
-      "\n        번들이 바뀌었으면 버전도 올리세요: npm version patch --no-git-tag-version (사용자 MCP 의 재시작 안내 기준)"
+      "\n        호출이 달라지는 변경(API 추가·삭제·입력·필수·타입)이면 버전을 올리세요: npm version patch --no-git-tag-version" +
+      "\n        (사용자가 꼭 받아야 할 때만 — 설명문만 바뀌었으면 올리지 않음)"
     : "\n일부 실패 ✗  네트워크·자산명·형식 변경을 확인하세요.");
   // process.exit() 를 바로 부르면 Node 24(Windows)에서 fetch 핸들 정리 중 libuv assertion 이 난다 → 코드만 지정하고 자연 종료.
   process.exitCode = ok ? 0 : 1;
