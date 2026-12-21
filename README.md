@@ -62,6 +62,8 @@ NH투자증권 Open API 를 **Claude Desktop · ChatGPT 데스크톱** 등 MCP �
 >
 > **업데이트는 자동입니다:** npx 는 AI 앱이 MCP 를 켤 때마다 GitHub 의 최신 커밋을 확인하고, 바뀌었으면 새로 받아 빌드합니다. 따로 지울 캐시는 없습니다.
 > - 새 버전은 **AI 앱을 다시 시작할 때** 적용됩니다(켜져 있는 동안은 기존 버전 유지).
+> - 앱을 켜 둔 사이 새 버전이 나오면 **MCP 가 알려 줍니다** — AI 가 「Claude 앱을 완전히 종료한 뒤 다시 실행해 달라」고 전합니다(v0.2.0 부터 · 1시간에 한 번).
+>   Windows 는 창을 닫아도 앱이 트레이에 남을 수 있으니 **트레이 아이콘에서 종료**하세요.
 > - 새 버전을 받는 그 한 번은 30초~1분 걸립니다. 앱이 기다리다 MCP 연결에 실패하면 위 예열 명령을 한 번 실행하고 앱을 다시 시작하세요.
 
 ### 방법 B — git clone 후 로컬 빌드
@@ -188,6 +190,7 @@ Windows 는 PowerShell 에서 아래를 실행한 뒤 **ChatGPT 를 완전히 �
 | `NHPLUG_AUTH_URL` | | 토큰 발급 URL. 기본 `https://api.nhplug.com:8443` (운영 전용 — moapi 미제공). 보통 그대로 둡니다 |
 | `NHPLUG_DEFAULT_ACCOUNT` | | 잔고 단축 도구에서 계좌번호 생략 시 사용 |
 | `NHPLUG_ALLOW_HOSTS` | | 사내 검증 서버 등 **허용 호스트 추가**(쉼표 구분). 보통 설정하지 않습니다 |
+| `NHPLUG_UPDATE_CHECK` | | `0` 이면 새 버전 알림을 끕니다. 켜 두면 6시간마다 GitHub 의 `package.json` 을 읽어 버전만 비교합니다(키·계좌 등은 보내지 않음 · 실패해도 조회에 영향 없음) |
 
 > 🔒 `NHPLUG_BASE_URL`·`NHPLUG_AUTH_URL` 은 **허용된 호스트만** 통과합니다
 > (`api`/`moapi` × `nhplug.com`/`n2plug.com` 4종). 한 글자만 틀려도 앱키·시크릿이 그대로 전송되므로,
@@ -304,6 +307,7 @@ node scripts/sync_specs.mjs --out <폴더> ...   # 다른 폴더에 받아 지�
 - `operationId` 는 경로로 만듭니다(`/krstock/quote/v1/currentPrice` → `krstockQuoteCurrentPrice`). 예전 도메인 명세의 이름과 같은 규칙입니다.
 
 > ⚠️ **커밋 전 검증 필수**: 받은 뒤 `--out` 으로 지금 번들과 비교하고, MCP `call_api` 로 라이브 A/B(현재가·잔고)를 확인하고 커밋하세요.
+> 🔴 **`specs/`·`src/` 를 바꾸면 버전을 올립니다** — `npm version patch --no-git-tag-version`. 버전이 올라야 이미 실행 중인 사용자 MCP 가 「앱을 다시 시작하세요」 안내를 냅니다.
 > 도메인 재생성이 회귀하거나 `llms-full.txt` 형식이 바뀔 수 있으므로, 번들은 이 **검증 게이트**를 거쳐 반영합니다(런타임은 항상 번들을 읽습니다).
 
 ```

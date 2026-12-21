@@ -1,6 +1,6 @@
 {
   "name": "@nhplug/mcp-server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NH투자증권 Open API를 Claude 등 MCP 클라이언트에서 사용하기 위한 로컬 MCP 서버",
   "license": "MIT",
   "author": "NH Investment & Securities Co., Ltd. (apisupport@nhsec.com)",

@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Config } from "./config.js";
 import { callRest } from "./client.js";
 import { loadOperations, findOperation, findExcluded, listDomains } from "./spec.js";
+import { withUpdateNotice } from "./update.js";
 
 /** 없는 operationId — 일부러 뺀 API(삭제된 API 등)면 대체 API 를 알려준다. */
 function notFound(operationId: string) {
@@ -59,10 +60,17 @@ function toErrorResult(e: unknown) {
 }
 
 export function registerTools(server: McpServer, config: Config): void {
+  // 모든 도구 응답 끝에, 실행 중인 MCP 가 옛 버전이면 「앱을 다시 시작하세요」 안내를 붙인다(update.ts).
+  const tool = ((...args: any[]) => {
+    const handler = args[args.length - 1];
+    args[args.length - 1] = async (...a: any[]) => withUpdateNotice(await handler(...a));
+    return (server.tool as any).apply(server, args);
+  }) as McpServer["tool"];
+
   // ── 메타 도구 1: 사용 가능한 API 목록 ────────────────────────────────
-  server.tool(
+  tool(
     "list_apis",
-    "NH투자증권 Open API 에서 호출 가능한 엔드포인트 목록을 조회합니다. 자산군(domain)·카테고리·키워드로 필터링할 수 있습니다. 먼저 이 도구로 원하는 API 의 operationId 를 찾은 뒤 describe_api / call_api 로 이어가세요. 주문(거래) API 는 서버가 거래 활성화 모드일 때만 표시됩니다.",
+    "NH투자증권 Open API 에서 호출 가능한 엔드포인트 목록을 조회합니다. 자산군(domain)·카테고리·키워드로 필터링할 수 있습니다. 먼저 이 도구로 원하는 API 의 operationId 를 찾은 뒤 describe_api / call_api 로 이어가세요. 이 MCP 는 조회 전용이라 주문 API 는 목록에서 빠지고 개수(order_apis.hidden_count)만 표시됩니다.",
     {
       domain: z
         .string()
@@ -110,7 +118,7 @@ export function registerTools(server: McpServer, config: Config): void {
   );
 
   // ── 메타 도구 2: 특정 API 입력 스키마 설명 ───────────────────────────
-  server.tool(
+  tool(
     "describe_api",
     "특정 operationId 의 입력 필드(Input_0) 스키마를 반환합니다. call_api 호출 전에 어떤 파라미터가 필요한지 확인하는 용도입니다.",
     {
@@ -135,7 +143,7 @@ export function registerTools(server: McpServer, config: Config): void {
   );
 
   // ── 메타 도구 3: 실제 호출 ──────────────────────────────────────────
-  server.tool(
+  tool(
     "call_api",
     "operationId 와 입력값으로 NH Open API 를 실제 호출합니다(시세·조회 전용). 인증/헤더/Input_0 봉투는 자동 처리됩니다. 주문(매수·매도·정정·취소) API 는 호출할 수 없습니다.",
     {
@@ -162,7 +170,7 @@ export function registerTools(server: McpServer, config: Config): void {
   );
 
   // ── 단축 도구 1: 국내주식 현재가 ────────────────────────────────────
-  server.tool(
+  tool(
     "get_stock_price",
     "국내주식 현재가 시세를 조회합니다. (단축 도구 = call_api 로 krstockQuoteCurrentPrice 를 호출하는 것과 동일)",
     {
@@ -182,7 +190,7 @@ export function registerTools(server: McpServer, config: Config): void {
   );
 
   // ── 단축 도구 2: 국내주식 잔고 조회 ─────────────────────────────────
-  server.tool(
+  tool(
     "get_stock_balance",
     "국내주식 계좌 잔고를 조회합니다. (단축 도구 = krstockInquiryBalance)",
     {
@@ -210,7 +218,7 @@ export function registerTools(server: McpServer, config: Config): void {
   );
 
   // ── 단축 도구 3: 계좌 목록 조회 (플랫폼 공통 /n2/acctinfo) ───────────
-  server.tool(
+  tool(
     "list_accounts",
     "로그인 자격증명(앱키/시크릿)에 연결된 보유 계좌 목록을 조회합니다. 잔고조회·주문 전에 계좌번호(act_no)를 확보하는 용도입니다. 입력값은 없습니다. (플랫폼 공통 엔드포인트 POST /n2/acctinfo)",
     {},

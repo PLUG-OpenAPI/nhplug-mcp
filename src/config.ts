@@ -15,6 +15,8 @@ export interface Config {
   baseUrl: string;
   authUrl: string;
   defaultAccount: string;
+  /** 새 버전 알림 사용 여부(기본 켬). NHPLUG_UPDATE_CHECK=0 이면 끔. */
+  updateCheck: boolean;
 }
 
 function required(name: string, value: string | undefined): string {
@@ -110,5 +112,7 @@ export function loadConfig(): Config {
       "NHPLUG_AUTH_URL"
     ),
     defaultAccount: (process.env.NHPLUG_DEFAULT_ACCOUNT ?? "").trim(),
+    // 새 버전 알림(GitHub package.json 을 읽는 GET 하나). 사내망 등에서 끄려면 NHPLUG_UPDATE_CHECK=0
+    updateCheck: (process.env.NHPLUG_UPDATE_CHECK ?? "1").trim() !== "0",
   };
 }
